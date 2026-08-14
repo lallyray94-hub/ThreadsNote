@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThreadsNote</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand-mark">T</div>
+        <div>
+          <p class="eyebrow">YOUR PRIVATE LAYER</p>
+          <h1>ThreadsNote <small id="version-mark" class="version-mark"></small></h1>
+        </div>
+        <span id="count" class="count">0</span>
+      </header>
+
+      <section id="editor" class="editor" hidden>
+        <div class="section-heading">
+          <strong id="editor-title">添加备注</strong>
+          <button id="close-editor" class="icon-button" type="button" aria-label="关闭">×</button>
+        </div>
+        <form id="note-form">
+          <label>
+            <span>Threads 用户名</span>
+            <input id="username" name="username" placeholder="username" autocomplete="off" required>
+          </label>
+          <label>
+            <span>私人备注</span>
+            <textarea id="note" name="note" rows="3" maxlength="500" placeholder="写下你认识 TA 的线索"></textarea>
+          </label>
+          <label>
+            <span>标签</span>
+            <input id="tags" name="tags" maxlength="200" placeholder="">
+          </label>
+          <p id="form-error" class="error" role="alert"></p>
+          <div class="form-actions">
+            <button id="delete-note" class="danger-button" type="button" hidden>删除</button>
+            <button class="primary-button" type="submit">保存</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="browser">
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="搜索账号名、备注或标签">
+          <button id="add-note" class="add-button" type="button" aria-label="添加备注">+</button>
+        </div>
+
+        <div class="data-actions">
+          <button id="export-html" class="export-button" type="button">
+            <span>导出手机版 HTML</span>
+            <small>界面自动适配手机，包含搜索、备注和头像历史</small>
+          </button>
+          <p id="export-status" class="export-status" role="status"></p>
+        </div>
+
+        <div id="migration-status" class="migration-status" hidden></div>
+
+        <div id="empty" class="empty" hidden>
+          <div class="empty-icon">✦</div>
+          <strong>还没有好友备注</strong>
+          <p>打开任意 Threads 用户主页，点击右下角的“添加私人备注”。</p>
+        </div>
+
+        <div id="no-results" class="empty compact" hidden>
+          <strong>没有找到匹配的备注</strong>
+        </div>
+
+        <ul id="notes-list" class="notes-list"></ul>
+      </section>
+
+    </main>
+
+    <script src="../shared/storage.js"></script>
+    <script src="../shared/export.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

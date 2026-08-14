@@ -1,0 +1,7 @@
+tests/
+dist/
+ThreadsNote-mobile-*.html
+*.zip
+.DS_Store
+Thumbs.db
+
